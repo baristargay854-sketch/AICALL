@@ -1,0 +1,11 @@
+const contacts=[];const campaigns=[];
+const $=id=>document.getElementById(id);
+function show(view){document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$(view).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('page-title').textContent={dashboard:'Genel Bakış',contacts:'Kişiler',campaigns:'Kampanyalar',scripts:'Konuşma Metinleri',history:'Arama Geçmişi'}[view];}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+function renderContacts(){ $('contact-list').innerHTML=contacts.length?contacts.map((c,i)=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td><button class="nav" onclick="removeContact(${i})">Sil</button></td></tr>`).join(''):'<tr><td colspan="3" class="empty">Henüz kişi eklenmedi.</td></tr>'; $('stat-contacts').textContent=contacts.length; }
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function removeContact(i){contacts.splice(i,1);renderContacts();}
+$('add-contact').onclick=()=>{let name=$('contact-name').value.trim(),phone=$('contact-phone').value.trim();if(!name||!phone){alert('Ad ve telefon numarası girin.');return;}contacts.push({name,phone});$('contact-name').value='';$('contact-phone').value='';renderContacts();};
+$('csv-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;let rows=(await f.text()).split(/\r?\n/).filter(Boolean);rows.forEach((r,i)=>{let p=r.split(/[;,]/);if(i===0&&/telefon|phone/i.test(r))return;if(p.length>=2)contacts.push({name:p[0].trim(),phone:p[1].trim()});});renderContacts();e.target.value='';};
+$('save-campaign').onclick=()=>{let name=$('campaign-name').value.trim(),script=$('campaign-script').value.trim();if(!name||!script){alert('Kampanya adı ve konuşma metni gerekli.');return;}campaigns.push({name,script});$('campaign-name').value='';$('campaign-list').innerHTML=campaigns.map(c=>`<div class="notice"><b>${esc(c.name)}</b><p>${esc(c.script)}</p><small>Durum: Taslak · Arama başlatılmadı</small></div>`).join('');$('stat-campaigns').textContent=campaigns.length;};
+renderContacts();

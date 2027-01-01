@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AICALL | AI Çağrı Merkezi</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="mark">A</span><span>AICALL</span></div>
+  <div class="nav-label">YÖNETİM</div>
+  <button class="nav active" data-view="dashboard">▦ Genel Bakış</button>
+  <button class="nav" data-view="contacts">♙ Kişiler</button>
+  <button class="nav" data-view="campaigns">◉ Kampanyalar</button>
+  <button class="nav" data-view="scripts">✎ Konuşma Metinleri</button>
+  <button class="nav" data-view="history">◷ Arama Geçmişi</button>
+  <div class="side-bottom"><span class="status-dot"></span> Sistem taslağı<br><small>Telefon bağlantısı bekleniyor</small></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">YÖNETİM PANELİ</div><h1 id="page-title">Genel Bakış</h1></div><div class="profile">● <span>Yönetici</span></div></header>
+<section id="dashboard" class="view">
+  <div class="hero"><div><div class="eyebrow gold">AICALL VOICE AI</div><h2>Çağrılarınızı akıllı<br>asistanınız yönetsin.</h2><p>Gelen ve giden çağrılar için tek merkezden yönetim.</p></div><div class="hero-orb">AI</div></div>
+  <div class="stats"><article><small>Toplam kişi</small><strong id="stat-contacts">0</strong><span>Rehberde kayıtlı</span></article><article><small>Hazır kampanya</small><strong id="stat-campaigns">0</strong><span>Başlatılmayı bekliyor</span></article><article><small>Gerçek çağrı</small><strong>Bağlı değil</strong><span>VoIP sağlayıcısı gerekli</span></article></div>
+  <div class="panel"><div class="panel-head"><div><h3>Hızlı başlangıç</h3><p>Önce kişileri ekleyin, sonra kampanya hazırlayın.</p></div><button class="primary" onclick="show('contacts')">Kişi ekle</button></div><div class="notice">ℹ Bu sürüm yönetim paneli taslağıdır. Henüz telefon araması yapmaz. Gerçek çağrılar için 0850 numara, SIP/VoIP sağlayıcısı ve yapay zekâ ses servisi bağlanmalıdır.</div></div>
+</section>
+<section id="contacts" class="view hidden">
+ <div class="panel"><div class="panel-head"><div><h3>Kişi listesi</h3><p>Numaraları tek tek ekleyin veya CSV dosyası içe aktarın.</p></div><label class="upload">CSV yükle<input id="csv-file" type="file" accept=".csv,text/csv" hidden></label></div>
+ <div class="form-row"><input id="contact-name" placeholder="Ad soyad"><input id="contact-phone" placeholder="+90 5xx xxx xx xx" inputmode="tel"><button class="primary" id="add-contact">Ekle</button></div>
+ <div class="table-wrap"><table><thead><tr><th>Ad soyad</th><th>Telefon</th><th>İşlem</th></tr></thead><tbody id="contact-list"><tr><td colspan="3" class="empty">Henüz kişi eklenmedi.</td></tr></tbody></table></div></div>
+</section>
+<section id="campaigns" class="view hidden">
+ <div class="panel"><div class="panel-head"><div><h3>Yeni arama kampanyası</h3><p>Arama amacını ve kullanılacak metni belirleyin.</p></div></div>
+ <label>Kampanya adı</label><input id="campaign-name" placeholder="Örn. Ürün bilgilendirme">
+ <label>Konuşma metni</label><textarea id="campaign-script" rows="6">Merhaba, ben AICALL yapay zekâ asistanıyım. Size kısa bir bilgilendirme için ulaşıyorum. Konuşmak için uygun musunuz?</textarea>
+ <label>Aranacak kişiler</label><select id="campaign-target"><option value="all">Rehberdeki tüm kişiler</option></select>
+ <div class="notice warning">Arama başlatma şu anda devre dışıdır. İzinli arama listesi, operatör/VoIP bağlantısı ve mevzuat kontrolleri tamamlanmadan çağrı yapılmamalıdır.</div>
+ <button class="primary" id="save-campaign">Kampanyayı kaydet</button></div>
+ <div class="panel"><h3>Kayıtlı kampanyalar</h3><div id="campaign-list" class="empty">Henüz kampanya yok.</div></div>
+</section>
+<section id="scripts" class="view hidden"><div class="panel"><h3>Konuşma metinleri</h3><p>Asistanın aramada kullanacağı metinleri kampanya oluştururken düzenleyebilirsiniz.</p><div class="notice">Canlı konuşma, karşı tarafın yanıtlarını dinleme ve doğal ses üretimi için STT/TTS ve gerçek zamanlı AI servisi entegrasyonu gerekir.</div></div></section>
+<section id="history" class="view hidden"><div class="panel"><h3>Arama geçmişi</h3><p class="empty">Henüz gerçek arama yapılmadı. Telefon sağlayıcısı bağlandığında çağrı kayıtları burada gösterilecek.</p></div></section>
+<footer>AICALL · Güvenli ve izinli iletişim için tasarlanmıştır.</footer>
+</main><script src="app.js"></script>
+</body></html>
